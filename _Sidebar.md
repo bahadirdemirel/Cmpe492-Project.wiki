@@ -1,8 +1,8 @@
 # 🚀 Project
 * [Requirements](wiki/Requirements)
-* [Milestones Roadmap](/Milestones-Roadmap)
+* [Milestones Roadmap](wiki/Milestones-Roadmap)
 
 # 🧱 Diagrams
-* [UML Class Diagram](/UML-Class-Diagram)
-* [UML Use Case Diagram](/UML-Use-Case-Diagram)
-* [UML Sequence Diagram](/UML-Sequence-Diagram)
+* [UML Class Diagram](wiki/UML-Class-Diagram)
+* [UML Use Case Diagram](wiki/UML-Use-Case-Diagram)
+* [UML Sequence Diagram](wiki/UML-Sequence-Diagram)
