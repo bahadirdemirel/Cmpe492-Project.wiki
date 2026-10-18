@@ -1,8 +1,8 @@
 # 🚀 Project
-* [Requirements](wiki/Requirements)
-* [Milestones Roadmap](wiki/Milestones-Roadmap)
+* [Requirements](https://github.com/bahadirdemirel/Cmpe492-Project/wiki/Requirements)
+* [Milestones Roadmap](https://github.com/bahadirdemirel/Cmpe492-Project/wiki/Milestones-Roadmap)
 
 # 🧱 Diagrams
-* [UML Class Diagram](wiki/UML-Class-Diagram)
-* [UML Use Case Diagram](wiki/UML-Use-Case-Diagram)
-* [UML Sequence Diagram](wiki/UML-Sequence-Diagram)
+* [UML Class Diagram](https://github.com/bahadirdemirel/Cmpe492-Project/wiki/UML-Class-Diagram)
+* [UML Use Case Diagram](https://github.com/bahadirdemirel/Cmpe492-Project/wiki/UML-Use-Case-Diagram)
+* [UML Sequence Diagram](https://github.com/bahadirdemirel/Cmpe492-Project/wiki/UML-Sequence-Diagram)
