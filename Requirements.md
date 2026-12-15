@@ -243,7 +243,7 @@ These values describe the present deployment and implementation constraints; cha
 | --- | --- |
 | Android/mobile client | Deferred while the web application is prioritized. |
 | Direct MP3-file upload | Deferred; current submissions use supported external links. |
-| Local jukebox rooms and server rental | Candidate functionality, not approved web scope. |
+| Local jukebox rooms and server rental | Planned for a later phase, deferred from the current web delivery. See Section 5. |
 | QR-code access/sharing | Candidate functionality, not approved web scope. |
 | Commercial account type | Excluded; all users share the common user model. |
 | Separate paid promotion system | Excluded; uploaders may promote visibility through ordinary paid self-voting. |
@@ -252,6 +252,20 @@ These values describe the present deployment and implementation constraints; cha
 | Additional reward pool | No extra reward formula is agreed; current income consists of individual-listen payments and selected-song vote proceeds. |
 | Production network and hosting | Final environment and operational acceptance remain open. |
 | Performance SLA / language targets | Not specified; no numerical SLA or additional language support is claimed. |
+
+## 5. Planned Extension: Local Jukebox
+
+**Planning decision recorded on 16 December 2026:** local jukebox functionality will be added in a later phase. The following items form the retained backlog for that work; they are not claims of current implementation.
+
+| ID | Planned capability |
+| --- | --- |
+| LJ-01 | Obtain or rent access to a jukebox server using the existing common user model. |
+| LJ-02 | Create and terminate a local jukebox session with its own identifier. |
+| LJ-03 | Join a local jukebox session using its identifier. |
+| LJ-04 | Cast votes within the joined local session, independently of global voting. |
+| LJ-05 | Maintain and play a local queue independently of the Global Jukebox timeline. |
+
+Rental pricing, session permissions, local voting/payment rules and playback configuration will be defined when this phase starts. The existing decision to use one common user model continues to apply; a separate commercial account type is not introduced by this plan.
 
 ## References
 
