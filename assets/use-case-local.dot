@@ -1,0 +1,26 @@
+digraph Local {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.75, fontname="Arial", label="RadioJuke — Local Room Roles", labelloc=t, fontsize=20];
+  node [fontname="Arial", fontsize=12]; edge [fontname="Arial", fontsize=10, arrowhead=none, color="#475569"];
+  owner [shape=box, label="«actor»\nRoom owner"];
+  member [shape=box, label="«actor»\nInvited member"];
+  caller [shape=box, label="«actor»\nKeeper / any caller"];
+  subgraph cluster_app {
+    label="RadioJuke local room"; color="#64748b"; style=rounded;
+    node [shape=ellipse, style=filled, fillcolor="#eff6ff", color="#2563eb"];
+    create [label="Create room / recover creation"];
+    configure [label="Choose playlist and rules"];
+    controls [label="Start / pause / close room"];
+    invite [label="Generate / rotate invite"];
+    manage [label="List / remove / allow members"];
+    join [label="Join using current invite"];
+    admit [label="Activate wallet voting access"];
+    listen [label="Listen to local live stream"];
+    vote [label="Buy eligible local votes"];
+    leave [label="Leave room"];
+    settle [label="Advance / pay / refund"];
+  }
+  owner -> create; owner -> configure; owner -> controls; owner -> invite; owner -> manage;
+  owner -> listen; owner -> vote;
+  member -> join; member -> admit; member -> listen; member -> vote; member -> leave;
+  caller -> settle;
+}

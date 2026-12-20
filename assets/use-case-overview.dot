@@ -1,0 +1,34 @@
+digraph Overview {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.3, ranksep=0.65, fontname="Arial", label="RadioJuke — System Use Cases", labelloc=t, fontsize=20];
+  node [fontname="Arial", fontsize=12]; edge [fontname="Arial", fontsize=10, color="#475569", arrowhead=none];
+  visitor [shape=box, label="«actor»\nVisitor"];
+  member [shape=box, label="«actor»\nMember"];
+  uploader [shape=box, label="«actor»\nUploader role"];
+  owner [shape=box, label="«actor»\nRoom owner role"];
+  staff [shape=box, label="«actor»\nStaff monitor"];
+  keeper [shape=box, label="«actor»\nKeeper / any caller"];
+  uploader -> member [arrowhead=empty, label="generalization"];
+  owner -> member [arrowhead=empty, label="generalization"];
+  subgraph cluster_app {
+    label="RadioJuke"; color="#64748b"; style=rounded;
+    node [shape=ellipse, style=filled, fillcolor="#eff6ff", color="#2563eb"];
+    auth [label="UC-01\nAuthenticate / link wallet"];
+    upload [label="UC-02\nRegister linked audio"];
+    listen [label="UC-03\nBuy individual playback"];
+    playlists [label="UC-04\nManage favorites / playlists"];
+    vote [label="UC-05\nBuy normal / draft votes"];
+    delegation [label="UC-06\nManage / use delegation"];
+    golden [label="UC-07\nBuy Golden Vote"];
+    live [label="UC-08\nJoin live broadcast"];
+    room [label="UC-09\nCreate / control local room"];
+    join [label="UC-10\nJoin / vote / leave room"];
+    history [label="UC-11\nInspect personal history"];
+    monitor [label="UC-12\nMonitor / control demo bots"];
+    settle [label="UC-13\nAdvance / settle rounds"];
+    shared [label="View shared playlist"];
+  }
+  visitor -> auth; visitor -> shared;
+  member -> listen; member -> playlists; member -> vote; member -> delegation;
+  member -> golden; member -> live; member -> join; member -> history;
+  uploader -> upload; owner -> room; staff -> monitor; keeper -> settle;
+}

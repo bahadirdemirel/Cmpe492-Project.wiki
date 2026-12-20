@@ -1,0 +1,28 @@
+digraph Payments {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.75, fontname="Arial", label="RadioJuke — Paid Member Actions", labelloc=t, fontsize=20];
+  node [fontname="Arial", fontsize=12]; edge [fontname="Arial", fontsize=10, arrowhead=none, color="#475569"];
+  member [shape=box, label="«actor»\nMember / payer"];
+  delegate [shape=box, label="«actor»\nVoting delegate"];
+  wallet [shape=box, label="«actor»\nWallet provider"];
+  subgraph cluster_app {
+    label="RadioJuke"; color="#64748b"; style=rounded;
+    node [shape=ellipse, style=filled, fillcolor="#eff6ff", color="#2563eb"];
+    register [label="Register song\n0.01 JUKE burn"];
+    listen [label="Buy playback\n0.001 JUKE to uploader"];
+    votes [label="Buy normal / batch votes\n0.001 JUKE per vote"];
+    delegated [label="Buy delegated votes\nOwner pays JUKE"];
+    golden [label="Buy Golden Vote\n10 JUKE split + burn"];
+    local [label="Create local room\n10 JUKE to treasury"];
+    confirm [label="Confirm wallet transaction"];
+    validate [label="Validate wallet / network\nand targeted action"];
+  }
+  member -> register; member -> listen; member -> votes; member -> golden; member -> local;
+  delegate -> delegated; wallet -> confirm;
+  register -> confirm [style=dashed, arrowhead=open, label="«include»"];
+  listen -> confirm [style=dashed, arrowhead=open, label="«include»"];
+  votes -> confirm [style=dashed, arrowhead=open, label="«include»"];
+  delegated -> confirm [style=dashed, arrowhead=open, label="«include»"];
+  golden -> confirm [style=dashed, arrowhead=open, label="«include»"];
+  local -> confirm [style=dashed, arrowhead=open, label="«include»"];
+  confirm -> validate [style=dashed, arrowhead=open, label="«include»"];
+}
