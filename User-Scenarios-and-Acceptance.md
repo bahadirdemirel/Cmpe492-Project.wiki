@@ -13,7 +13,7 @@ Use the current launcher's five local members, `demo1`–`demo5`, with their mat
 3. Switch MetaMask to a different account or another RPC using the same chain ID. Payment controls should explain the mismatch and stay disabled.
 4. Expired/reused challenges must be rejected. The server must never request private keys/recovery phrases.
 
-**Pass:** correct account restored, valid ownership required, mismatched deployment cannot authorize application payments. Requirements: 1.1.2.*, 1.1.3.3–1.1.3.5, 2.2.2.
+**Pass:** correct account restored, valid ownership required, mismatched deployment cannot authorize application payments. Requirements: 1.1.2.\*, 1.1.3.3–1.1.3.5, 2.2.2.
 
 ## SC-02 — Register and Pay for Audio
 
@@ -24,7 +24,7 @@ Use the current launcher's five local members, `demo1`–`demo5`, with their mat
 3. As demo2, buy one listen. Verify a 0.001 JUKE transfer directly to demo1 and playback after confirmation.
 4. Reject a wallet request and test an inaccessible URL. Neither should create a successful registration/listen. A mined contract revert can still cost gas.
 
-**Pass:** one registration fee, correct uploader, exact direct listening payment, no new server audio upload/spending balance. Requirements: 1.1.4.*, 1.1.5.*, 1.2.1.6, 1.2.5.1–1.2.5.4.
+**Pass:** one registration fee, correct uploader, exact direct listening payment, no new server audio upload/spending balance. Requirements: 1.1.4.\*, 1.1.5.\*, 1.2.1.6, 1.2.5.1–1.2.5.4.
 
 ## SC-03 — Five-Member Global Selection and Refund
 
@@ -36,7 +36,7 @@ Use the current launcher's five local members, `demo1`–`demo5`, with their mat
 4. Selected normal votes pay uploaders 0.022 JUKE total; demo5 receives its 0.003 JUKE back. Check receipts because voters may also earn uploader income.
 5. A previous-round song must not be purchasable for the target. Reprocessing settlement must not pay twice.
 
-**Pass:** correct three songs, exact payouts/refund and unchanged payer identity. Requirements: 1.1.7.*, 1.1.9.6, 1.2.3.*, 1.2.4.1–1.2.4.5.
+**Pass:** correct three songs, exact payouts/refund and unchanged payer identity. Requirements: 1.1.7.\*, 1.1.9.6, 1.2.3.\*, 1.2.4.1–1.2.4.5.
 
 ## SC-04 — Atomic Draft, Delegation and History
 
@@ -58,7 +58,7 @@ Use the current launcher's five local members, `demo1`–`demo5`, with their mat
 4. A second wallet's Golden purchase for that round must fail without another JUKE charge. An owner using it for N must skip N+1 and may buy again from N+2.
 5. Confirm no delegation is available and normal votes on the Golden song are settled normally. The staff panel and wallet history must not count the two Golden transfers twice.
 
-Requirements: 1.1.11.*, 1.2.3.2, 1.2.5.6.
+Requirements: 1.1.11.\*, 1.2.3.2, 1.2.5.6.
 
 ## SC-06 — Ordered Playlists and Sharing
 
@@ -108,6 +108,6 @@ Requirements: 1.1.12.13–1.1.12.15, 1.2.4.6, 1.2.4.9.
 5. Simulate temporary local discovery failure in the isolated test environment. Global data remains, and local history backfills without duplicates after recovery.
 6. Distinguish table Pause from Demo Users Pause. The first freezes presentation; the second stops new scripted bot activity, not the broadcast/keeper or already submitted transactions.
 
-Requirements: 1.1.9.7–1.1.9.8, 1.1.10.*, 1.1.13.*, 2.7.*.
+Requirements: 1.1.9.7–1.1.9.8, 1.1.10.\*, 1.1.13.\*, 2.7.\*.
 
 Keep test outcomes, deployment identifiers, receipts and unresolved manual items in [Test Report](Test-Report). The code-oriented [combined guide](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/docs/COMBINED-FEATURE-TESTS.md) provides additional procedures, but its historical admin labels predate PR #9/#10; current wiki labels/rules take precedence for this baseline.

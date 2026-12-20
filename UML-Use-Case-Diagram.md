@@ -22,19 +22,19 @@ An invite grants application membership; voting additionally requires the linked
 
 | ID | Goal | Primary actor | Requirements |
 | --- | --- | --- | --- |
-| UC-01 | Register / authenticate / link wallet | Visitor / member | 1.1.2.*, 1.1.3.* |
-| UC-02 | Register linked audio | Member acting as uploader | 1.1.4.*, 1.2.1.6 |
-| UC-03 | Buy individual playback | Member | 1.1.5.* |
+| UC-01 | Register / authenticate / link wallet | Visitor / member | 1.1.2.\*, 1.1.3.\* |
+| UC-02 | Register linked audio | Member acting as uploader | 1.1.4.\*, 1.2.1.6 |
+| UC-03 | Buy individual playback | Member | 1.1.5.\* |
 | UC-04 | Manage favorites and ordered/shared playlists | Member | 1.1.6.1–1.1.6.8 |
 | UC-05 | Buy normal or atomic draft votes | Member | 1.1.6.9–1.1.7.7 |
-| UC-06 | Grant/revoke or use voting delegation | Owner of funds / delegate | 1.1.8.* |
-| UC-07 | Buy the round's Golden Vote | Member paying from own wallet | 1.1.11.* |
-| UC-08 | Join/synchronize a live station | Member | 1.1.9.*, 1.1.12.7 |
+| UC-06 | Grant/revoke or use voting delegation | Owner of funds / delegate | 1.1.8.\* |
+| UC-07 | Buy the round's Golden Vote | Member paying from own wallet | 1.1.11.\* |
+| UC-08 | Join/synchronize a live station | Member | 1.1.9.\*, 1.1.12.7 |
 | UC-09 | Create/configure/control a local room | Room owner | 1.1.12.1–1.1.12.4, 1.1.12.10–1.1.12.16 |
 | UC-10 | Join a room, activate voting, vote or leave | Invited member | 1.1.12.5–1.1.12.15 |
-| UC-11 | Inspect personal votes, payments and income | Member | 1.1.10.* |
-| UC-12 | Monitor activity / control demo bots | Staff | 1.1.13.* |
-| UC-13 | Advance rounds / settle payments | Keeper or any transaction caller | 1.2.3.*, 1.2.4.* |
+| UC-11 | Inspect personal votes, payments and income | Member | 1.1.10.\* |
+| UC-12 | Monitor activity / control demo bots | Staff | 1.1.13.\* |
+| UC-13 | Advance rounds / settle payments | Keeper or any transaction caller | 1.2.3.\*, 1.2.4.\* |
 
 **Staff boundary:** the application does not expose member pages/wallet linking/local participation to staff. The monitoring API cannot reverse blockchain payments, alter contract votes or spend user wallets. The demo-bot switch controls only the explicitly configured local demo process.
 

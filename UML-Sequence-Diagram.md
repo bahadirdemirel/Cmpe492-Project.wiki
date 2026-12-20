@@ -28,7 +28,7 @@ sequenceDiagram
   Note over A,D: Staff cannot link a wallet. Password login remains available.
 ```
 
-Requirements: 1.1.2.*, 1.1.3.3–1.1.3.4, 2.2.2.
+Requirements: 1.1.2.\*, 1.1.3.3–1.1.3.4, 2.2.2.
 
 ## S02 — Register an Audio URL / Suno Recording
 
@@ -59,7 +59,7 @@ sequenceDiagram
   A-->>W: Indexed song and uploader
 ```
 
-Requirements: 1.1.4.*, 1.2.1.6–1.2.1.7, 1.2.5.1–1.2.5.4.
+Requirements: 1.1.4.\*, 1.2.1.6–1.2.1.7, 1.2.5.1–1.2.5.4.
 
 ## S03 — Individual Paid Listen
 
@@ -83,7 +83,7 @@ sequenceDiagram
   Note over W,C: Global/local timelines continue. No web payment ledger is created on the server.
 ```
 
-Requirements: 1.1.5.*, 1.2.2.4–1.2.2.6.
+Requirements: 1.1.5.\*, 1.2.2.4–1.2.2.6.
 
 ## S04 — Normal Vote / Atomic Favorite Draft
 
@@ -110,7 +110,7 @@ sequenceDiagram
   end
 ```
 
-Requirements: 1.1.6.9–1.1.7.7, 1.2.2.*.
+Requirements: 1.1.6.9–1.1.7.7, 1.2.2.\*.
 
 ## S05 — Delegated Voting
 
@@ -135,7 +135,7 @@ sequenceDiagram
   Note over C: Already spent round budget is not reset.
 ```
 
-Requirements: 1.1.8.*, 1.2.4.3, 1.2.4.6–1.2.4.7.
+Requirements: 1.1.8.\*, 1.2.4.3, 1.2.4.6–1.2.4.7.
 
 ## S06 — Global Selection, Payouts and Refunds
 
@@ -163,7 +163,7 @@ sequenceDiagram
   W->>C: Poll current scheduled song and time
 ```
 
-Requirements: 1.1.9.*, 1.2.3.*, 1.2.4.1–1.2.4.5.
+Requirements: 1.1.9.\*, 1.2.3.\*, 1.2.4.1–1.2.4.5.
 
 ## S07 — Golden Vote
 
@@ -192,7 +192,7 @@ sequenceDiagram
   end
 ```
 
-Requirements: 1.1.11.*. Cooldown skips the following round; it is not a wall-clock timer.
+Requirements: 1.1.11.\*. Cooldown skips the following round; it is not a wall-clock timer.
 
 ## S08 — Create and Activate a Local Room
 
@@ -309,6 +309,6 @@ sequenceDiagram
   Note over A,R: No new server spending ledger. Staff cannot turn a read into a user-wallet payment.
 ```
 
-Requirements: 1.1.10.*, 1.1.13.*, 1.2.5.5–1.2.5.6. The admin ledger and wallet activity have bounded log ranges; personal Vote History currently loads its matching history on refresh, so large-history performance remains an acceptance item.
+Requirements: 1.1.10.\*, 1.1.13.\*, 1.2.5.5–1.2.5.6. The admin ledger and wallet activity have bounded log ranges; personal Vote History currently loads its matching history on refresh, so large-history performance remains an acceptance item.
 
 See [State Diagrams](UML-State-Diagrams), [Activity Diagrams](UML-Activity-Diagrams), [Traceability](Requirements-Traceability).

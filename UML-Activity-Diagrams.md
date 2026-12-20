@@ -56,4 +56,4 @@ flowchart TD
 
 An approval is its own wallet action and is not the actual room/vote payment. A rejected or reverted payment does not produce a partial JUKE charge; a mined revert can still cost native gas. A timeout alone is not evidence of transaction failure. Creation recovery discovers a paid room by its persistent request ID rather than charging again.
 
-Requirements: 1.1.3.*, 1.1.6.9–1.1.6.11, 1.2.2.*, 1.2.4.*.
+Requirements: 1.1.3.\*, 1.1.6.9–1.1.6.11, 1.2.2.\*, 1.2.4.\*.
