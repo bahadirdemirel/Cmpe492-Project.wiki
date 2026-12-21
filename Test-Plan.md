@@ -1,12 +1,12 @@
 # Test Plan
 
-**Baseline:** Requirements 2.0 / main `678dfbf`. Test counts/results are recorded separately in [Test Report](Test-Report). This plan describes intended verification scope, not measured coverage percentages.
+**Baseline:** Requirements 2.1 / main `180b0a4`. Test counts/results are recorded separately in [Test Report](Test-Report). This plan describes intended verification scope, not measured coverage percentages.
 
 ## Layers and Evidence
 
 | Layer | Tools | Main checks |
 | --- | --- | --- |
-| Contracts | Hardhat, Mocha and assertions | Actual transfers/burns, eligibility/cutoff, Golden priority/cooldown, atomicity, delegation, local permissions/refunds and outage catch-up |
+| Contracts | Hardhat, Mocha and assertions | Actual transfers, treasury income and unchanged total supply, eligibility/cutoff, Golden priority/cooldown, atomicity, delegation, local permissions/refunds and outage catch-up |
 | Backend | Django TestCase, DRF APIClient | Auth, ownership, index scoping, source handlers, playlist order, local invitation/admission, staff boundaries and RPC recovery |
 | Frontend logic | Node test runner | Wallet intent/receipt recovery, source handling, votes/history arithmetic, delegated deduplication and bounded admin ledger recovery |
 | Integration | Isolated Hardhat + API + keeper + browser | Receipt/index agreement, payer/recipient identity, real schedule and transaction totals |
@@ -31,11 +31,11 @@ npm.cmd run build
 npm.cmd test
 ```
 
-Use the configured non-production test settings and test database. Never point mutation scenarios at an unapproved real-value deployment. The repository's [Web checks workflow](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/.github/workflows/web.yml) runs backend, frontend and contract jobs independently.
+Use the configured non-production test settings and test database. Never point mutation scenarios at an unapproved real-value deployment. The repository's [Web checks workflow](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/.github/workflows/web.yml) runs backend, frontend and contract jobs independently.
 
 ## Priority Acceptance Set
 
-Run [SC-01–SC-10](User-Scenarios-and-Acceptance), prioritizing registration/listening, global votes/refunds, Golden Vote, room fee/admission, membership revocation and saved-payment recovery. Verify both successful actions and rejected/expired/stale actions. After a timed-out submission, check the existing hash before attempting another payment.
+Run [SC-01–SC-10](User-Scenarios-and-Acceptance) and the repository's [payment acceptance guide](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/docs/PAYMENT-TESTS.md), prioritizing registration/listening, global votes/refunds, Golden Vote, room fee/admission, membership revocation and saved-payment recovery. Verify both successful actions and rejected/expired/stale actions. After a timed-out submission, check the existing hash before attempting another payment.
 
 Every money check records payer/recipient, amounts in JUKE, native gas separately, transaction hash, contract/epoch, and local session/round where relevant. If payer and uploader are the same wallet, net balance alone does not demonstrate the gross transfer.
 

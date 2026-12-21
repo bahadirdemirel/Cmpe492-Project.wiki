@@ -1,6 +1,6 @@
 # UML Use Case Diagrams
 
-**Baseline:** Requirements 2.0 / main `678dfbf`. The ellipses are user goals inside the RadioJuke boundary; external actors stay outside. Owner and uploader are roles of a regular member, not additional account types. Staff is a separate monitoring role.
+**Baseline:** Requirements 2.1 / main `180b0a4`. The ellipses are user goals inside the RadioJuke boundary; external actors stay outside. Owner and uploader are roles of a regular member, not additional account types. Staff is a separate monitoring role.
 
 ## 1. System Overview
 
@@ -30,7 +30,7 @@ An invite grants application membership; voting additionally requires the linked
 | UC-06 | Grant/revoke or use voting delegation | Owner of funds / delegate | 1.1.8.\* |
 | UC-07 | Buy the round's Golden Vote | Member paying from own wallet | 1.1.11.\* |
 | UC-08 | Join/synchronize a live station | Member | 1.1.9.\*, 1.1.12.7 |
-| UC-09 | Create/configure/control a local room | Room owner | 1.1.12.1–1.1.12.4, 1.1.12.10–1.1.12.16 |
+| UC-09 | Create/configure/control a local room | Member (creating it makes them the room owner) | 1.1.12.1–1.1.12.4, 1.1.12.10–1.1.12.16 |
 | UC-10 | Join a room, activate voting, vote or leave | Invited member | 1.1.12.5–1.1.12.15 |
 | UC-11 | Inspect personal votes, payments and income | Member | 1.1.10.\* |
 | UC-12 | Monitor activity / control demo bots | Staff | 1.1.13.\* |

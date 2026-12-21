@@ -2,13 +2,14 @@
 
 RadioJuke is a shared music platform where members register public audio links, pay uploaders for individual listening, and use ERC-20 JUKE votes to influence synchronized broadcasts. The current delivery focus is the web application. A mobile prototype remains in the repository; the current web features have not been ported or accepted on mobile.
 
-**Documentation baseline:** [main `678dfbf`](https://github.com/bahadirdemirel/Cmpe492-Project/commit/678dfbf032c5c774652c93ee4ee2b45ff93a5225), 20 December 2026, after PRs #5–#10. [Requirements 2.0](Requirements) describes the current agreed rules; [Roadmap](Milestones-Roadmap) separates implemented features from remaining acceptance and deployment work.
+**Documentation baseline:** [main `180b0a4`](https://github.com/bahadirdemirel/Cmpe492-Project/commit/180b0a4df36add7c86630008b1a6ee354a3e157b), 21 December 2026, after PRs #5–#11. [Requirements 2.1](Requirements) describes the current agreed rules; [Roadmap](Milestones-Roadmap) separates implemented features from remaining acceptance and deployment work.
 
 ## Current Product
 
 - **Global jukebox:** three whole songs per round, paid normal/batch/delegated votes, uploader payouts and excluded-vote refunds. Previous-round songs cannot repeat immediately.
-- **Golden Vote:** one priority song per target global round; 10 JUKE split into 0.001 to its uploader and 9.999 burned, with a one-round wallet cooldown.
-- **Local jukebox:** a one-time 10 JUKE room fee, invite code/link access, owner-managed playlist/rules and membership, independent live rounds and settlement.
+- **Golden Vote:** one priority song per target global round; 10 JUKE split into 1 to its uploader and 9 to the platform treasury, with a one-round wallet cooldown.
+- **Whole-JUKE payments:** registration 10 JUKE and room creation 100 JUKE go to the platform treasury; a listen (1 JUKE) goes to the uploader; votes cost 1 JUKE each. No application payment burns JUKE.
+- **Local jukebox:** a one-time 100 JUKE room fee, invite code/link access, owner-managed playlist/rules and membership, independent live rounds and settlement.
 - **Personal library:** URL/Suno-associated/Drive sources, paid individual listening, favorites, ordered shareable playlists and vote drafts.
 - **History and monitoring:** personal Vote History and wallet activity, plus a separate staff panel with global/local event monitoring and optional demo controls.
 
@@ -40,7 +41,7 @@ User payments originate in wallets. Django stores application metadata, not user
 
 ## Validation and Delivery
 
-[Test Plan](Test-Plan) defines the verification layers. [Test Report](Test-Report) records **213 passing automated tests** and the successful merged-main CI run. Full acceptance on the newest deployment, Golden Vote through MetaMask, a real 24-hour soak and production operational checks remain pending. These are separate from the existing automated results.
+[Test Plan](Test-Plan) defines the verification layers. [Test Report](Test-Report) records **224 passing automated tests** and the successful merged-main CI run. Full acceptance on the newest deployment, the whole-JUKE payments and Golden Vote through MetaMask, a real 24-hour soak and production operational checks remain pending. These are separate from the existing automated results.
 
 The [Roadmap](Milestones-Roadmap) records those remaining gates. Numerical service targets, production infrastructure and operational owners still need team decisions.
 
@@ -51,4 +52,4 @@ The [Roadmap](Milestones-Roadmap) records those remaining gates. Numerical servi
 - [Pull requests](https://github.com/bahadirdemirel/Cmpe492-Project/pulls) and [CI runs](https://github.com/bahadirdemirel/Cmpe492-Project/actions)
 - [Repository contributors](https://github.com/bahadirdemirel/Cmpe492-Project/graphs/contributors)
 
-The contributor history identifies repository participation; a complete named team roster and agreed operational responsibilities have not yet been supplied for this wiki. Add them when the team confirms them.
+**Team:** Mete Damar and Bahadır Demirel (Boğaziçi University, CMPE 492). The advisor's name and operational responsibilities will be added when confirmed.

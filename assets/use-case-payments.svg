@@ -27,7 +27,7 @@
 <title>register</title>
 <ellipse fill="#eff6ff" stroke="#2563eb" cx="259.73" cy="-496.4" rx="71.22" ry="26.02"/>
 <text xml:space="preserve" text-anchor="middle" x="259.73" y="-500" font-family="Arial" font-size="12.00">Register song</text>
-<text xml:space="preserve" text-anchor="middle" x="259.73" y="-485.6" font-family="Arial" font-size="12.00">0.01 JUKE burn</text>
+<text xml:space="preserve" text-anchor="middle" x="259.73" y="-485.6" font-family="Arial" font-size="12.00">10 JUKE to treasury</text>
 </g>
 <!-- member&#45;&gt;register -->
 <g id="edge1" class="edge">
@@ -39,7 +39,7 @@
 <title>listen</title>
 <ellipse fill="#eff6ff" stroke="#2563eb" cx="259.73" cy="-415.4" rx="101.41" ry="26.02"/>
 <text xml:space="preserve" text-anchor="middle" x="259.73" y="-419" font-family="Arial" font-size="12.00">Buy playback</text>
-<text xml:space="preserve" text-anchor="middle" x="259.73" y="-404.6" font-family="Arial" font-size="12.00">0.001 JUKE to uploader</text>
+<text xml:space="preserve" text-anchor="middle" x="259.73" y="-404.6" font-family="Arial" font-size="12.00">1 JUKE to uploader</text>
 </g>
 <!-- member&#45;&gt;listen -->
 <g id="edge2" class="edge">
@@ -51,7 +51,7 @@
 <title>votes</title>
 <ellipse fill="#eff6ff" stroke="#2563eb" cx="259.73" cy="-334.4" rx="104.7" ry="26.02"/>
 <text xml:space="preserve" text-anchor="middle" x="259.73" y="-338" font-family="Arial" font-size="12.00">Buy normal / batch votes</text>
-<text xml:space="preserve" text-anchor="middle" x="259.73" y="-323.6" font-family="Arial" font-size="12.00">0.001 JUKE per vote</text>
+<text xml:space="preserve" text-anchor="middle" x="259.73" y="-323.6" font-family="Arial" font-size="12.00">1 JUKE per vote</text>
 </g>
 <!-- member&#45;&gt;votes -->
 <g id="edge3" class="edge">
@@ -62,8 +62,8 @@
 <g id="node8" class="node">
 <title>golden</title>
 <ellipse fill="#eff6ff" stroke="#2563eb" cx="259.73" cy="-253.4" rx="88.9" ry="26.02"/>
-<text xml:space="preserve" text-anchor="middle" x="259.73" y="-257" font-family="Arial" font-size="12.00">Buy Golden Vote</text>
-<text xml:space="preserve" text-anchor="middle" x="259.73" y="-242.6" font-family="Arial" font-size="12.00">10 JUKE split + burn</text>
+<text xml:space="preserve" text-anchor="middle" x="259.73" y="-257" font-family="Arial" font-size="12.00">Buy Golden Vote (10 JUKE)</text>
+<text xml:space="preserve" text-anchor="middle" x="259.73" y="-242.6" font-family="Arial" font-size="12.00">1 uploader + 9 treasury</text>
 </g>
 <!-- member&#45;&gt;golden -->
 <g id="edge4" class="edge">
@@ -75,7 +75,7 @@
 <title>local</title>
 <ellipse fill="#eff6ff" stroke="#2563eb" cx="259.73" cy="-172.4" rx="87.24" ry="26.02"/>
 <text xml:space="preserve" text-anchor="middle" x="259.73" y="-176" font-family="Arial" font-size="12.00">Create local room</text>
-<text xml:space="preserve" text-anchor="middle" x="259.73" y="-161.6" font-family="Arial" font-size="12.00">10 JUKE to treasury</text>
+<text xml:space="preserve" text-anchor="middle" x="259.73" y="-161.6" font-family="Arial" font-size="12.00">100 JUKE to treasury</text>
 </g>
 <!-- member&#45;&gt;local -->
 <g id="edge5" class="edge">

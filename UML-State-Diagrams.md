@@ -1,6 +1,6 @@
 # State Diagrams
 
-**Baseline:** main `678dfbf`. These diagrams describe lifecycle states, not additional database columns. Blockchain status is authoritative for payments and on-chain membership.
+**Baseline:** main `180b0a4`. These diagrams describe lifecycle states, not additional database columns. Blockchain status is authoritative for payments and on-chain membership.
 
 ## ST01 — Local Room Lifecycle
 
@@ -19,7 +19,7 @@ stateDiagram-v2
   Closed --> [*]
 ```
 
-`Draft` belongs to the API creation workflow; a paid but not yet indexed room already exists on-chain. Initial configuration, saved changes and restart-after-start create session versions as implemented by the contract. Starting an unstarted configured session uses that version. Closure is permanent; no new joins/votes are accepted, but outstanding selected payouts and cancellation refunds remain processable. Only creation pays the 10 JUKE room fee.
+`Draft` belongs to the API creation workflow; a paid but not yet indexed room already exists on-chain. Initial configuration, saved changes and restart-after-start create session versions as implemented by the contract. Starting an unstarted configured session uses that version. Closure is permanent; no new joins/votes are accepted, but outstanding selected payouts and cancellation refunds remain processable. Only creation pays the 100 JUKE room fee.
 
 ## ST02 — Guest Access and Voting Membership
 
@@ -55,6 +55,6 @@ stateDiagram-v2
   }
 ```
 
-This is the **recorded selection/payment lifecycle**, not an audio timeline. A finalized round has a scheduled start/end and may be future, playing or already ended when a late keeper records it. Money can settle before audio completes. During a keeper outage, read-only rotation can remain audible while recorded finalization is behind. Golden Vote's immediate share/burn does not wait for these normal payment states.
+This is the **recorded selection/payment lifecycle**, not an audio timeline. A finalized round has a scheduled start/end and may be future, playing or already ended when a late keeper records it. Money can settle before audio completes. During a keeper outage, read-only rotation can remain audible while recorded finalization is behind. Golden Vote's immediate uploader/platform shares do not wait for these normal payment states.
 
 See [Activity](UML-Activity-Diagrams), [Scenarios](User-Scenarios-and-Acceptance), [Contract Classes](UML-Class-Diagram).

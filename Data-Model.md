@@ -1,6 +1,6 @@
 # Data Model and ERD
 
-**Baseline:** Django models and migrations at main `678dfbf`. Entity names below are application models; framework auth/token tables are omitted. This ERD contains SQL relationships, not blockchain storage.
+**Baseline:** Django models and migrations at main `180b0a4`. Entity names below are application models; framework auth/token tables are omitted. This ERD contains SQL relationships, not blockchain storage.
 
 ```mermaid
 erDiagram
@@ -26,6 +26,7 @@ erDiagram
   SONG {
     int id PK
     string title
+    string artist
     string remote_url
     string source_url
     string uploader_address
@@ -66,6 +67,7 @@ erDiagram
     int user_id FK
     string status
     int access_nonce
+    datetime joined_at
   }
   WALLET_CHALLENGE {
     uuid id PK
@@ -85,7 +87,7 @@ erDiagram
   }
 ```
 
-`USER.wallet_address`, challenge link target, song account reference and some legacy fields are nullable. Django's `password` holds a hash, not plaintext. The `Play` model and local audio-file fields are retained for the legacy prototype; current web `listen()` payments are read directly from chain receipts and are not inserted as `Play` spending records.
+`USER.wallet_address`, challenge link target, song account reference and some legacy fields are nullable. Django's `password` holds a hash, not plaintext. The `Play` model and local audio-file fields are retained for the legacy prototype; current web `listen()` payments are read directly from chain receipts and are not inserted as `Play` spending records. A legacy play reservation is accepted only for a song indexed on the current chain, contract and epoch.
 
 ## Important Constraints
 
@@ -106,4 +108,4 @@ erDiagram
 
 No SQL table in this design supplies a user's spendable JUKE balance or overrides chain payouts. Room titles and invite metadata are API data; finances are contract data. Account/playlist/invite backups and chain/RPC durability are different operational concerns.
 
-Sources: [music models](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/backend/music/models.py), [user models](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/backend/users/models.py), [migrations](https://github.com/bahadirdemirel/Cmpe492-Project/tree/678dfbf032c5c774652c93ee4ee2b45ff93a5225/backend/music/migrations).
+Sources: [music models](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/backend/music/models.py), [user models](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/backend/users/models.py), [migrations](https://github.com/bahadirdemirel/Cmpe492-Project/tree/180b0a4df36add7c86630008b1a6ee354a3e157b/backend/music/migrations).

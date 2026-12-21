@@ -1,6 +1,6 @@
 # User Scenarios and Acceptance
 
-**Baseline:** main `678dfbf` / Requirements 2.0. These are repeatable acceptance procedures, not a declaration that every manual step has passed. See [Test Report](Test-Report) for evidence status.
+**Baseline:** main `180b0a4` / Requirements 2.1. These are repeatable acceptance procedures, not a declaration that every manual step has passed. See [Test Report](Test-Report) for evidence status.
 
 Use the current launcher's five local members, `demo1`–`demo5`, with their matching Hardhat wallets #1–#5. Keep the admin in a separate browser/profile. Separate normal tabs do not provide independent application sessions or independent selected MetaMask accounts. Pause demo bots before comparing exact manual vote outcomes; start global manual comparisons from target round 3 or later because the launcher's round-2 script is separate from the bot pause flag. Record chain/contract/epoch, session/round, before/after balances and transaction hashes. Native gas is separate.
 
@@ -20,11 +20,11 @@ Use the current launcher's five local members, `demo1`–`demo5`, with their mat
 **Actor/goal:** demo1 registers externally hosted audio; demo2 buys a listen.
 
 1. Supply a playable public URL, metadata and a duration in 15–300 seconds. For Suno, also retain the canonical source; the source page alone is not an audio URL.
-2. Confirm registration: demo1 pays a 0.01 JUKE burn and the song appears under its uploader wallet.
-3. As demo2, buy one listen. Verify a 0.001 JUKE transfer directly to demo1 and playback after confirmation.
+2. Confirm registration: demo1 pays 10 JUKE, the platform treasury receives 10 JUKE, total supply is unchanged and the song appears under its uploader wallet.
+3. As demo2, buy one listen. Verify a 1 JUKE transfer directly to demo1 and playback after confirmation.
 4. Reject a wallet request and test an inaccessible URL. Neither should create a successful registration/listen. A mined contract revert can still cost gas.
 
-**Pass:** one registration fee, correct uploader, exact direct listening payment, no new server audio upload/spending balance. Requirements: 1.1.4.\*, 1.1.5.\*, 1.2.1.6, 1.2.5.1–1.2.5.4.
+**Pass:** one registration fee to the treasury, correct uploader, exact direct listening payment, no burn, no new server audio upload/spending balance. Requirements: 1.1.4.\*, 1.1.5.\*, 1.2.1.6, 1.2.5.1–1.2.5.4.
 
 ## SC-03 — Five-Member Global Selection and Refund
 
@@ -33,14 +33,14 @@ Use the current launcher's five local members, `demo1`–`demo5`, with their mat
 1. At a new global voting window choose four eligible songs A/B/C/D that are not in the preceding selection. Ensure no Golden Vote or bot changes the target round.
 2. demo2 buys 10 votes for A, demo3 buys 7 for B, demo4 buys 5 for C, demo5 buys 3 for D.
 3. Record the target round. After cutoff/finalization, A/B/C should play in order. The round lasts the sum of those songs' durations, not ten minutes.
-4. Selected normal votes pay uploaders 0.022 JUKE total; demo5 receives its 0.003 JUKE back. Check receipts because voters may also earn uploader income.
+4. Selected normal votes pay uploaders 22 JUKE total; demo5 receives its 3 JUKE back. Check receipts because voters may also earn uploader income.
 5. A previous-round song must not be purchasable for the target. Reprocessing settlement must not pay twice.
 
 **Pass:** correct three songs, exact payouts/refund and unchanged payer identity. Requirements: 1.1.7.\*, 1.1.9.6, 1.2.3.\*, 1.2.4.1–1.2.4.5.
 
 ## SC-04 — Atomic Draft, Delegation and History
 
-1. demo2 creates a favorite draft with 2 and 3 votes on eligible songs. Reload; payer, target and total 0.005 JUKE should persist.
+1. demo2 creates a favorite draft with 2 and 3 votes on eligible songs. Reload; payer, target and total 5 JUKE should persist.
 2. Submit once: both songs should succeed in one transaction. One invalid row must revert the whole draft; a stale target must require review.
 3. demo2 authorizes demo3 for 5 normal votes per round. A 3+3 draft must fail; 3+2 can succeed, charged to demo2 with gas paid by demo3.
 4. Revoke/change the mandate; its consumed budget must remain consumed for that round.
@@ -50,13 +50,13 @@ Use the current launcher's five local members, `demo1`–`demo5`, with their mat
 
 ## SC-05 — Golden Vote
 
-**Pending manual MetaMask acceptance on the newest deployment.**
+**Pending manual MetaMask acceptance on the newest deployment.** Before buying, check that the app shows the 10 JUKE price (1 to the uploader, 9 to the platform); MetaMask itself shows only the contract call and gas.
 
 1. Use a Golden-capable contract and an eligible song uploaded by a different wallet. The caller must hold at least 10 JUKE plus enough native gas.
-2. Buy the round's Golden Vote. Verify caller -10 JUKE, uploader +0.001 JUKE and total supply -9.999 JUKE.
+2. Buy the round's Golden Vote. Verify caller -10 JUKE, uploader +1 JUKE, platform treasury +9 JUKE and unchanged total supply.
 3. Give other eligible songs more normal votes. The Golden song should still occupy first place, with only the remaining two places determined by normal ranking/rotation.
 4. A second wallet's Golden purchase for that round must fail without another JUKE charge. An owner using it for N must skip N+1 and may buy again from N+2.
-5. Confirm no delegation is available and normal votes on the Golden song are settled normally. The staff panel and wallet history must not count the two Golden transfers twice.
+5. Confirm no delegation is available and normal votes on the Golden song are settled normally. The staff panel and wallet history must show the two Golden transfers (uploader and platform share) once each; Platform Income rises by 9 JUKE.
 
 Requirements: 1.1.11.\*, 1.2.3.2, 1.2.5.6.
 
@@ -71,7 +71,7 @@ Requirements: 1.1.6.1–1.1.6.8, 1.2.2.7.
 
 ## SC-07 — Local Creation and Invite Access
 
-1. demo1 creates a room. Approval alone moves no JUKE; actual creation transfers 10 JUKE to the configured treasury.
+1. demo1 creates a room. Approval alone moves no JUKE; actual creation transfers 100 JUKE to the configured treasury.
 2. Reload after confirmation before directory activation. Recover the same creation request without paying again.
 3. demo2 cannot open the room by UUID alone. Join with its invite, then activate the linked wallet's voting admission. Joining/listening has no JUKE fee; activation costs native gas only.
 4. Rotate the invite. A new guest cannot use the old code, while existing members remain joined.
@@ -81,8 +81,8 @@ Requirements: 1.1.3.7, 1.1.12.1–1.1.12.9, 1.2.4.8–1.2.4.9.
 
 ## SC-08 — Local Votes and Original-Price Refunds
 
-1. Configure 3 tracks/round, 0.001 JUKE/vote, cap 100 and repeats off, using the ten demo songs. Start the room. This leaves at least four eligible choices after excluding the preceding three-song selection.
-2. Joined/admitted demo2–demo5 buy 10/7/5/3 votes on four eligible songs. Verify the top three and excluded 0.003 JUKE refund, independently of global votes.
+1. Configure 3 tracks/round, 1 JUKE/vote, cap 100 and repeats off, using the ten demo songs. Start the room. This leaves at least four eligible choices after excluding the preceding three-song selection.
+2. Joined/admitted demo2–demo5 buy 10/7/5/3 votes on four eligible songs. Verify the top three and excluded 3 JUKE refund, independently of global votes. A fractional price such as 1.5 must be rejected; 0 means free voting.
 3. With new pending votes, pause and change the price. Restart into a new session without another room fee.
 4. Settle the old session. Pending unselected votes refund at their original price; finalized selections retain their uploader payouts.
 5. Close permanently. New joining/voting fails but outstanding payments/refunds remain processable.
@@ -110,4 +110,4 @@ Requirements: 1.1.12.13–1.1.12.15, 1.2.4.6, 1.2.4.9.
 
 Requirements: 1.1.9.7–1.1.9.8, 1.1.10.\*, 1.1.13.\*, 2.7.\*.
 
-Keep test outcomes, deployment identifiers, receipts and unresolved manual items in [Test Report](Test-Report). The code-oriented [combined guide](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/docs/COMBINED-FEATURE-TESTS.md) provides additional procedures, but its historical admin labels predate PR #9/#10; current wiki labels/rules take precedence for this baseline.
+Keep test outcomes, deployment identifiers, receipts and unresolved manual items in [Test Report](Test-Report). The code-oriented [combined guide](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/docs/COMBINED-FEATURE-TESTS.md) provides additional procedures, and the [payment acceptance guide](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/docs/PAYMENT-TESTS.md) gives step-by-step whole-JUKE checks with expected balance changes. Both were updated to the current prices in PR #11; where wording differs, the wiki rules take precedence for this baseline.

@@ -1,10 +1,10 @@
 # RadioJuke — Requirements
 
-**Version 2.0 · 20 December 2026 · Code baseline: [`678dfbf`](https://github.com/bahadirdemirel/Cmpe492-Project/commit/678dfbf032c5c774652c93ee4ee2b45ff93a5225)**
+**Version 2.1 · 21 December 2026 · Code baseline: [`180b0a4`](https://github.com/bahadirdemirel/Cmpe492-Project/commit/180b0a4df36add7c86630008b1a6ee354a3e157b)**
 
-This specification describes the agreed web product after PRs #5–#10. It follows the CMPE354 structure of numbered user, system and non-functional requirements. Implementation and test evidence are separate: [Traceability](Requirements-Traceability), [Test Plan](Test-Plan), [Test Report](Test-Report). A documented requirement is not a claim of production acceptance.
+This specification describes the agreed web product after PRs #5–#11. It follows the CMPE354 structure of numbered user, system and non-functional requirements. Implementation and test evidence are separate: [Traceability](Requirements-Traceability), [Test Plan](Test-Plan), [Test Report](Test-Report). A documented requirement is not a claim of production acceptance.
 
-**Current scope:** public audio-link registration, paid individual listening, free synchronized global/local broadcasts, normal/batch/delegated voting, Golden Vote, personal playlists/favorites, invite-based local rooms, wallet history and a staff monitoring panel. Payments use ERC-20 **JUKE**, with native gas paid separately. There is no user deposit account or server spending balance. See [Glossary](Glossary) and [Roles](Roles-and-Permissions).
+**Current scope:** public audio-link registration, paid individual listening, free synchronized global/local broadcasts, normal/batch/delegated voting, Golden Vote, personal playlists/favorites, invite-based local rooms, wallet history and a staff monitoring panel. Payments use ERC-20 **JUKE** in whole-token amounts, with native gas paid separately. Fees go to the registered uploader or the platform treasury; no application payment burns JUKE. There is no user deposit account or server spending balance. See [Glossary](Glossary) and [Roles](Roles-and-Permissions).
 
 ## 1. Functional Requirements
 
@@ -30,12 +30,13 @@ This specification describes the agreed web product after PRs #5–#10. It follo
 #### 1.1.3 Wallet and Transaction Interaction
 
 - **1.1.3.1** Members shall be able to connect MetaMask and inspect their on-chain JUKE balance.
-- **1.1.3.2** The interface shall display a paid action's JUKE cost before requesting wallet confirmation.
+- **1.1.3.2** The interface shall display a paid action's JUKE cost before requesting wallet confirmation. The wallet prompt shows the contract call and native gas, not the JUKE amount, so the application is the place where the price is shown.
 - **1.1.3.3** Wallet actions shall require the connected wallet to match the account's linked wallet.
 - **1.1.3.4** Paid actions shall require the configured chain and deployment epoch, not merely a matching contract address.
 - **1.1.3.5** Unavailable wallet access, unreadable balances and insufficient funds shall have actionable feedback.
 - **1.1.3.6** Members shall be able to check a submitted transaction without paying again.
 - **1.1.3.7** A confirmed room creation shall be recoverable after an interrupted directory update without a second creation fee.
+- **1.1.3.8** A paid action shall be refused before wallet submission when the deployed contract does not use the current fee model; free listening, balance reads and monitoring shall remain available.
 
 #### 1.1.4 Song Registration
 
@@ -116,7 +117,7 @@ The previous member-facing **Round History And Charts** view was replaced by **V
 #### 1.1.11 Golden Vote
 
 - **1.1.11.1** A global target round shall accept at most one Golden Vote, awarded to the first eligible transaction executed on-chain.
-- **1.1.11.2** Golden Vote shall cost 10 JUKE: 0.001 JUKE to the uploader immediately and 9.999 JUKE burned.
+- **1.1.11.2** Golden Vote shall cost 10 JUKE, transferred immediately: 1 JUKE to the uploader and 9 JUKE to the platform treasury.
 - **1.1.11.3** The selected Golden Vote song shall occupy the first place in the target three-song lineup.
 - **1.1.11.4** Golden Vote shall not add to normal vote counts.
 - **1.1.11.5** Golden Vote shall use the caller's own wallet and shall not be delegated.
@@ -127,10 +128,10 @@ The previous member-facing **Round History And Charts** view was replaced by **V
 
 #### 1.1.12 Local Jukebox
 
-- **1.1.12.1** A member shall be able to create a local room by paying 10 JUKE once to the platform treasury.
+- **1.1.12.1** A member shall be able to create a local room by paying 100 JUKE once to the platform treasury.
 - **1.1.12.2** A room shall have no automatic rental expiry and shall remain available until its owner closes it.
 - **1.1.12.3** The owner shall choose an ordered registered-song playlist and room voting rules.
-- **1.1.12.4** Room rules shall support 1–5 tracks per round, a vote price from 0 to 1 JUKE, a cumulative member cap, voting on/off and consecutive repeats on/off.
+- **1.1.12.4** Room rules shall support 1–5 tracks per round, a whole-JUKE vote price (0 for free voting, default 1), a cumulative member cap, voting on/off and consecutive repeats on/off.
 - **1.1.12.5** Joining shall require a current invite code/link; knowing a room UUID shall not grant directory membership.
 - **1.1.12.6** The owner shall be able to rotate invitations without ejecting existing members.
 - **1.1.12.7** A joined member shall be able to listen live without a JUKE listening charge.
@@ -164,8 +165,9 @@ The previous member-facing **Round History And Charts** view was replaced by **V
 - **1.2.1.3** Contracts shall be authoritative for registrations, balances, votes, delegations, memberships, payouts and refunds.
 - **1.2.1.4** Contracts shall hold normal vote funds only as unsettled escrow.
 - **1.2.1.5** Django shall retain accounts, favorites, playlist order and room directory metadata without a separate spending balance.
-- **1.2.1.6** Successful song registration shall burn its 0.01 JUKE fee once.
+- **1.2.1.6** Successful song registration shall transfer its 10 JUKE fee once to the platform treasury.
 - **1.2.1.7** The song index and room metadata shall identify chain, contract, epoch and on-chain entity ID.
+- **1.2.1.8** Application fees, shares, payouts and refunds shall be transfers that preserve total JUKE supply; only the test faucet changes supply.
 
 #### 1.2.2 Validation and Recovery
 
@@ -209,7 +211,7 @@ The contract can finalize the next round during that final 15-second window and 
 - **1.2.5.3** The Drive relay shall support byte ranges without persisting the audio file.
 - **1.2.5.4** Source resolution/relay shall validate supported hosts, identifiers, redirects and response-size limits.
 - **1.2.5.5** Personal vote history shall derive payment and outcome information from chain events.
-- **1.2.5.6** Event annotations shall not duplicate transfers, Golden Vote burn/share movements or delegated batch purchases.
+- **1.2.5.6** Event annotations shall not duplicate transfers, Golden Vote uploader/platform share movements or delegated batch purchases.
 
 ## 2. Non-Functional Requirements
 
@@ -242,26 +244,27 @@ No numerical latency/concurrency SLA, language target or audited accessibility-c
 | Parameter | Current implementation |
 | --- | --- |
 | Token | ERC-20 JUKE; native gas is separate; not native Bitcoin payments |
-| Registration | 0.01 JUKE burned |
-| Individual listen | 0.001 JUKE to uploader; self-listening has zero net JUKE change |
-| Normal global vote | 0.001 JUKE each; 1–1000 per song purchase |
+| Burning | None; every fee and share is a transfer, so total supply changes only through faucet minting |
+| Registration | 10 JUKE to the platform treasury |
+| Individual listen | 1 JUKE to uploader; self-listening has zero net JUKE change |
+| Normal global vote | 1 JUKE each; 1–1000 per song purchase |
 | Atomic draft | Up to 24 distinct songs; every entry validates or all revert |
 | Global round | Exactly 3 whole songs; summed duration; minimum library 6 songs |
 | Global voting cutoff | 15 seconds before the preceding fixed round ends |
 | Global repeats | Previous-round songs excluded |
-| Golden Vote | One per target round; 10 JUKE = 0.001 uploader + 9.999 burn; skip next round; no delegation |
+| Golden Vote | One per target round; 10 JUKE = 1 to uploader + 9 to platform treasury; skip next round; no delegation |
 | Song duration | 15–300 seconds |
 | Candidate/payer bound | 24 voted candidates; 64 paying wallets per candidate/round |
-| Delegation | One delegate per owner; 1–1000 votes per round; bounded expiry up to 144 rounds from the active round |
-| Local creation | 10 JUKE to treasury once; no automatic expiry; no creation-fee refund on close |
+| Delegation | One delegate per owner; 1–1000 votes per round; expiry round at most 143 rounds after the active round (up to 144 rounds including the active one) |
+| Local creation | 100 JUKE to treasury once; no automatic expiry; no creation-fee refund on close |
 | Local playlist | Up to 50 unique registered songs; minimum round size, or twice round size when repeats are disabled |
-| Local rules | 1–5 tracks/round; 0–1 JUKE/vote; 1–1000 cumulative member votes/round |
+| Local rules | 1–5 tracks/round; whole-JUKE vote price, 0 or more (default 1); 1–1000 cumulative member votes/round |
 | One-track local rounds | Each song must be longer than the 15-second cutoff |
 | Wallet challenge | 5-minute expiry; one use |
 | Local admission | At most 10-minute expiry; nonce invalidated by membership changes |
 | Test faucet | 1000 JUKE per wallet per 24 hours; not a production acquisition model |
 
-Exact string/source limits remain defined by [contract validation](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/contracts/contracts/CommunityJukebox.sol) and the supported-source handlers. [API and Contract Reference](API-and-Contract-Reference) identifies the active web paths and legacy prototype APIs.
+Exact string/source limits remain defined by [contract validation](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/contracts/contracts/CommunityJukebox.sol) and the supported-source handlers. [API and Contract Reference](API-and-Contract-Reference) identifies the active web paths and legacy prototype APIs.
 
 ## 4. Deferred and Open Scope
 
@@ -277,13 +280,17 @@ Exact string/source limits remain defined by [contract validation](https://githu
 | Separate promotion product | Not implemented; Golden Vote is the implemented priority mechanism |
 | Production network, infrastructure, keeper, recovery and SLA | Decisions and operational acceptance outstanding |
 
-## 5. Version 1.0 to 2.0 Changes
+## 5. Version Changes
+
+**2.0 to 2.1 (PR #11):** fractional prices and burns were replaced by whole-JUKE fees distributed to recipients. Registration changed from a 0.01 JUKE burn to 10 JUKE for the platform treasury; listening and normal votes changed from 0.001 to 1 JUKE; Golden Vote's 9.999 JUKE burn became a 9 JUKE platform share, with 1 JUKE (previously 0.001) to the uploader; room creation changed from 10 to 100 JUKE; local vote prices became whole JUKE without the previous 1 JUKE maximum. Requirements 1.1.3.8 and 1.2.1.8 were added.
+
+**1.0 to 2.0:**
 
 The fixed 600/3600-second slot model, fit-to-time selection and clipped filler are superseded by three whole songs per global round (PR #5). The previous allowance for consecutive global repeats is superseded by previous-round exclusion. Duration changed to 15–300 seconds. Local rooms moved from backlog to implemented scope (PR #8), staff monitoring was added (PR #7), shared player/local monitoring improved (PR #9), and Golden Vote/personal Vote History replaced the member chart screen (PR #10). Favorites drafts, playlist order and room membership controls are now included. Existing numbered IDs refer to this version; consult wiki history for older wording.
 
 ## Sources
 
-- [Code baseline](https://github.com/bahadirdemirel/Cmpe492-Project/tree/678dfbf032c5c774652c93ee4ee2b45ff93a5225)
+- [Code baseline](https://github.com/bahadirdemirel/Cmpe492-Project/tree/180b0a4df36add7c86630008b1a6ee354a3e157b)
 - [Official project brief](https://github.com/bouncmpe/capstone/issues/38); subsequent agreed decisions refine that brief.
 - [Use Case](UML-Use-Case-Diagram), [Class](UML-Class-Diagram), [Sequence](UML-Sequence-Diagram)
 - [Scenarios](User-Scenarios-and-Acceptance), [Traceability](Requirements-Traceability), [Test Report](Test-Report)

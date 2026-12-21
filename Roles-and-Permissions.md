@@ -1,6 +1,6 @@
 # Roles and Permissions
 
-**Baseline:** main `678dfbf`. There is one regular member model. Uploader, treasury recipient, owner and delegate describe a wallet/context; they are not subscription tiers or separate commercial accounts.
+**Baseline:** main `180b0a4`. There is one regular member model. Uploader, treasury recipient, owner and delegate describe a wallet/context; they are not subscription tiers or separate commercial accounts.
 
 | Action | Visitor | Regular member | Room owner | Joined guest | Staff |
 | --- | --- | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | Register audio / buy a listen / normal global votes | No | Matching wallet required | As member | As member | Member pages unavailable |
 | Golden Vote | No | Own wallet, eligibility and cooldown | As member | As member | Member pages unavailable |
 | Manage personal playlist/favorites | No | Own data | Own data | Own data | Not exposed in staff UI |
-| Create local room | No | 10 JUKE fee | May create another room | As member | Refused by local API |
+| Create local room | No | 100 JUKE fee | May create another room | As member | Refused by local API |
 | Join by current invite | No | Yes | Already owner member | Yes unless removed/closed | Refused by local API |
 | Read room metadata/live view | No | Only owned/joined rooms | Own room | Active membership | Refused by local API |
 | Vote in local room | No | Must join and activate wallet | On-chain owner membership | On-chain admitted wallet | No application participation |
@@ -25,7 +25,7 @@ Application roles and blockchain access are distinct. Public contracts do not kn
 ## Separate Authorities
 
 - **Uploader wallet:** receives its registered song's income, even when played in someone else's room.
-- **Treasury:** receives the creation fee. This is not the room owner's income, vote escrow or the admission signer.
+- **Treasury:** receives registration fees, Golden Vote platform shares and room creation fees. This is not the room owner's income, vote escrow or the admission signer.
 - **Delegate:** can spend only the owner's approved normal-vote budget; cannot use that authorization for Golden Vote or arbitrary token transfer.
 - **Admission signer:** grants expiring local voting membership. It does not sign payments for users.
 - **Keeper:** sends permissionless scheduling/settlement transactions and pays their gas.

@@ -28,6 +28,7 @@ digraph Overview {
     shared [label="View shared playlist"];
   }
   visitor -> auth; visitor -> shared;
+  member -> auth; member -> shared; member -> room;
   member -> listen; member -> playlists; member -> vote; member -> delegation;
   member -> golden; member -> live; member -> join; member -> history;
   uploader -> upload; owner -> room; staff -> monitor; keeper -> settle;

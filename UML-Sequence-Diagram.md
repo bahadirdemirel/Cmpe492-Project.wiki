@@ -1,6 +1,8 @@
 # UML Sequence Diagrams
 
-**Baseline:** Requirements 2.0 / main `678dfbf`. Solid calls request an action; dashed returns report a response or confirmation. The wallet signs/sends user transactions. The backend never pays from a member's wallet. Native gas is omitted from value arrows and remains separate.
+**Baseline:** Requirements 2.1 / main `180b0a4`. Solid calls request an action; dashed returns report a response or confirmation. The wallet signs/sends user transactions. The backend never pays from a member's wallet. Native gas is omitted from value arrows and remains separate.
+
+**Where prices are shown:** the web app shows the JUKE amount before it opens the wallet. MetaMask then asks to confirm a contract call and its native gas; for these custom contract calls it does not display the JUKE amount (an ERC-20 `approve` is the exception). Before every paid action the web app also checks that the deployed contract uses the current whole-JUKE fee model. No flow burns JUKE.
 
 ## S01 — Wallet Authentication / Linking
 
@@ -40,6 +42,7 @@ sequenceDiagram
   participant X as External audio source
   participant M as MetaMask
   participant C as CommunityJukebox
+  participant T as Platform treasury
   U->>W: Enter source, playable URL and metadata
   opt Suno provenance
     W->>A: POST sources/suno
@@ -48,12 +51,14 @@ sequenceDiagram
   W->>X: Probe playable duration
   X-->>W: Finite duration within 15 to 300 seconds
   Note over W,X: Drive playback uses the bounded API relay. A Suno page alone is not the audio URL.
+  W->>U: Show 10 JUKE registration fee
   W->>M: Register song or Suno song
-  M->>U: Confirm 0.01 JUKE registration plus gas
+  M->>U: Confirm contract call plus gas
   U-->>M: Approve
   M->>C: registerSong or registerSunoSong
-  C->>C: Validate and burn 0.01 JUKE
-  C-->>W: Mined registration event and song ID
+  C->>C: Validate metadata
+  C->>T: Transfer 10 JUKE
+  C-->>W: SongRegistered, SongRegistrationPaid and song ID
   W->>A: Refresh library and profile
   A->>C: Read registration index
   A-->>W: Indexed song and uploader
@@ -71,13 +76,13 @@ sequenceDiagram
   participant C as CommunityJukebox
   participant P as Uploader wallet
   participant X as Audio source
-  U->>W: Buy one listen
+  U->>W: Buy one listen (button shows 1 JUKE)
   W->>M: listen with a new listen ID
-  M->>U: Confirm 0.001 JUKE plus gas
+  M->>U: Confirm contract call plus gas
   U-->>M: Approve
   M->>C: listen(songId, listenId)
   C->>C: Validate song and unused listener ID
-  C->>P: Transfer 0.001 JUKE
+  C->>P: Transfer 1 JUKE
   C-->>W: Confirmed ListenPaid receipt
   W->>X: Play recording once
   Note over W,C: Global/local timelines continue. No web payment ledger is created on the server.
@@ -159,7 +164,7 @@ sequenceDiagram
       C->>V: Refund original paying wallet
     end
   end
-  Note over C,P: Golden Vote share was already paid at purchase. It is not paid a second time.
+  Note over C,P: Golden Vote shares were already paid at purchase. They are not paid a second time.
   W->>C: Poll current scheduled song and time
 ```
 
@@ -174,16 +179,18 @@ sequenceDiagram
   participant M as MetaMask
   participant C as CommunityJukebox
   participant P as Uploader wallet
+  participant T as Platform treasury
   U->>W: Select Golden Vote for an eligible song
   W->>C: Read availability and wallet cooldown
+  Note over U,W: The app shows the price, 10 JUKE, with 1 to the uploader and 9 to the platform
   W->>M: goldenVote with explicit round and song
-  M->>U: Confirm 10 JUKE plus gas
+  M->>U: Confirm contract call plus gas
   U-->>M: Approve
   M->>C: Submit transaction
   alt First eligible transaction and sufficient balance
     C->>C: Reserve the round's unique Golden Vote
-    C->>P: Transfer 0.001 JUKE
-    C->>C: Burn 9.999 JUKE
+    C->>P: Transfer 1 JUKE
+    C->>T: Transfer 9 JUKE
     C->>C: Record wallet cooldown
     C-->>W: GoldenVotePurchased
     Note over W,C: Target song plays first. Normal vote counts are unchanged.
@@ -212,7 +219,7 @@ sequenceDiagram
     W->>T: Approve exact creation fee when needed
     W->>L: createRoom with creation key and rules
     L->>T: TransferFrom owner
-    T->>P: 10 JUKE
+    T->>P: 100 JUKE
     L-->>W: Confirmed RoomCreated
   else Creation already confirmed
     L-->>W: Existing on-chain room ID

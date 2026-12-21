@@ -238,5 +238,20 @@
 <title>keeper&#45;&gt;settle</title>
 <path fill="none" stroke="#475569" d="M333.96,-42C353.11,-42 375.04,-42 396.45,-42"/>
 </g>
+<!-- member&#45;&gt;auth -->
+<g id="edge17" class="edge">
+<title>member&#45;&gt;auth</title>
+<path fill="none" stroke="#475569" d="M281,-540.8C290,-700 320,-900 374.69,-950 C395,-967 425,-967 449,-965"/>
+</g>
+<!-- member&#45;&gt;shared -->
+<g id="edge18" class="edge">
+<title>member&#45;&gt;shared</title>
+<path fill="none" stroke="#475569" d="M293,-540.8C315,-700 345,-860 378,-895 C392,-908 410,-912 432,-912"/>
+</g>
+<!-- member&#45;&gt;room -->
+<g id="edge19" class="edge">
+<title>member&#45;&gt;room</title>
+<path fill="none" stroke="#475569" d="M262,-503.4C263,-400 300,-250 340,-205 C355,-188 375,-180 398.5,-178"/>
+</g>
 </g>
 </svg>

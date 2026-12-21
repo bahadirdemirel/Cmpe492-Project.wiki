@@ -1,6 +1,6 @@
 # API and Smart Contract Reference
 
-**Baseline:** main `678dfbf`. HTTP paths below are relative to `/api/`. Authenticated requests use `Authorization: Token <session-token>`; examples never contain real tokens. The API manages metadata; member JUKE payments are contract transactions.
+**Baseline:** main `180b0a4`. HTTP paths below are relative to `/api/`. Authenticated requests use `Authorization: Token <session-token>`; examples never contain real tokens. The API manages metadata; member JUKE payments are contract transactions.
 
 ## HTTP API
 
@@ -60,26 +60,27 @@ These are shapes only. Song IDs are the API's database IDs for playlist edits; c
 
 ## Global Contract — CommunityJukebox
 
-Constructor: no arguments. Inherits JUKE ERC-20 behavior through `JukeCoin`.
+Constructor: `(treasuryAddress)`. Inherits JUKE ERC-20 behavior through `JukeCoin`, which stores the immutable platform `treasury`. All application prices are whole JUKE, and no operation burns JUKE.
 
 | Operation | Effect |
 | --- | --- |
-| `registerSong(url,title,artist,durationMs)` | Validate and register; burn 0.01 JUKE |
+| `registerSong(url,title,artist,durationMs)` | Validate and register; transfer 10 JUKE to the platform treasury |
 | `registerSunoSong(source,url,title,artist,durationMs)` | Same registration with separate canonical Suno provenance |
-| `listen(songId,listenId)` | Transfer 0.001 JUKE directly to uploader; unique listener ID |
+| `listen(songId,listenId)` | Transfer 1 JUKE directly to uploader; unique listener ID |
+| `payForPlay(songId,playId)` | Legacy-client entry point: same 1 JUKE uploader payment and replay protection as `listen`, using the registry song ID |
 | `vote(roundId,songId,quantity)` | Normal vote purchase from caller wallet |
 | `voteBatch(roundId,songIds,quantities)` | Atomic direct purchase |
 | `setVotingDelegate(delegate,cap,expiryRound)` | Set/revoke normal-vote mandate |
 | `voteFor(owner,roundId,songId,quantity)` | Delegate pays gas; owner's capped JUKE is charged |
 | `voteBatchFor(owner,roundId,songIds,quantities)` | Atomic delegated purchase under the same cumulative budget |
-| `goldenVote(roundId,songId)` | Reserve first place; own-wallet 10 JUKE split into 0.001 share / 9.999 burn |
+| `goldenVote(roundId,songId)` | Reserve first place; own-wallet 10 JUKE split into 1 JUKE to the uploader and 9 JUKE to the treasury |
 | `startBroadcast()` | Start first rotation once minimum library is available |
 | `finalizeRound(roundId)`, `advance()` | Permissionless bounded scheduling/catch-up |
-| `processPayouts(roundId,maxItems)` | Resume normal selected payments/excluded refunds |
+| `processPayouts(roundId,maxTransfers)` | Resume normal selected payments/excluded refunds; 1–64 transfers per call |
 
-Reads include `getSong`, `getLine`, `getRound`, `getVotingStatus`, `getBroadcast`, `getDelegation`, `goldenVotes`, `lastGoldenRound`, `epoch`, `balanceOf`, and capability probes `supportsSunoImport`, `supportsBatchVoting`, `supportsGoldenVote`.
+Reads include `getSong`, `getLine`, `getRound`, `getVotingStatus`, `getBroadcast`, `getDelegation`, `goldenVotes`, `lastGoldenRound`, `epoch`, `balanceOf`, `treasury`, the price constants `PLAY_PRICE`, `VOTE_PRICE`, `UPLOAD_PRICE` and `GOLDEN_VOTE_PRICE`, and capability probes `supportsSunoImport`, `supportsBatchVoting`, `supportsGoldenVote`, `supportsRevenueDistribution`. The web client compares the price constants with its own before any paid action and refuses to pay an older fee model.
 
-Important events: `SongRegistered`, `SunoSongRegistered`, `ListenPaid`, `VotesPurchased`, `DelegatedVotesPurchased`, `BatchVotesPurchased`, `GoldenVotePurchased`, `RoundFinalized`, `CreatorPaid`, `VoteRefunded`, plus ERC-20 `Transfer`/`Approval`. Multiple semantic events in one receipt do not mean repeated charges. Golden's two transfers are share and burn; delegated batches also emit per-song events.
+Important events: `SongRegistered`, `SongRegistrationPaid` (uploader, treasury, amount), `SunoSongRegistered`, `ListenPaid`, `VotesPurchased`, `DelegatedVotesPurchased`, `BatchVotesPurchased`, `GoldenVotePurchased`, `RoundFinalized`, `CreatorPaid`, `VoteRefunded`, plus ERC-20 `Transfer`/`Approval`. Multiple semantic events in one receipt do not mean repeated charges. `GoldenVotePurchased` carries the uploader, treasury, `creatorShare` and `platformShare`; its two transfers are those two shares; delegated batches also emit per-song events.
 
 ## Local Contract — LocalJukebox
 
@@ -87,21 +88,21 @@ Constructor: `(registryAddress, treasuryAddress, admissionSignerAddress)`. It co
 
 | Operation | Effect |
 | --- | --- |
-| `createRoom(requestId,playlist,rules)` | Unique request; create owner membership; transfer 10 JUKE to treasury |
+| `createRoom(requestId,playlist,rules)` | Unique request; create owner membership; transfer 100 JUKE to treasury |
 | `configureRoom(roomId,playlist,rules)` | Owner-only configuration while not running; new session version |
 | `startRoom`, `pauseRoom`, `closeRoom` | Owner lifecycle controls; pause/close cancel pending unselected votes |
 | `joinRoom(roomId,expiresAt,nonce,signature)` | Verify fresh wallet-bound admission; no JUKE joining fee |
 | `leaveRoom`, `removeMember`, `allowMember` | Revoke/restore guest eligibility; preserve purchases and consumed round caps |
 | `vote(roomId,session,roundId,songId,quantity)` | On-chain member/rule checks; transfer vote cost using token allowance |
 | `advance(roomId)` | Permissionless local catch-up |
-| `processPayouts(roomId,session,roundId,maxItems)` | Bounded original-session payouts/refunds |
+| `processPayouts(roomId,session,roundId,maximum)` | Bounded original-session payouts/refunds |
 
-`rules` is `(votePrice,maxVotes,tracksPerRound,votingEnabled,allowRepeats)`. Reads include `getRoom`, `getSession`, `getMember`, `getRound`, `getVoting`, `getBroadcast`, `nextPayment` and `roomForRequest`. JUKE approvals are sent to the token contract with LocalJukebox as spender, not to the backend.
+`rules` is `(votePrice,maxVotes,tracksPerRound,votingEnabled,allowRepeats)`; `votePrice` must be a whole number of JUKE (0 allowed). Reads include `getRoom`, `getSession`, `getMember`, `getRound`, `getVoting`, `getBroadcast`, `nextPayment` and `roomForRequest`. JUKE approvals are sent to the token contract with LocalJukebox as spender, not to the backend.
 
 Important events include `RoomCreated`, `RoomConfigured`, `RoomStarted`, `RoomPaused`, `RoomClosed`, `RoomJoined`, `RoomLeft`, `MemberRemoved`, `MemberAllowed`, `RoomVotesPurchased`, `LocalRoundFinalized`, `LocalCreatorPaid`, `LocalVoteRefunded`.
 
 ## Legacy and Version Boundaries
 
-`tracks/`, `tracks/{id}/plays/`, `plays/{id}/confirm/`, `plays/{id}/stream/` and inherited `payForPlay` belong to the retained earlier file-payment prototype. They are not the current URL-based web listening flow. The prototype's burn/Play-record behavior must not be confused with direct uploader payment by `listen()`.
+`tracks/`, `tracks/{id}/plays/`, `plays/{id}/confirm/`, `plays/{id}/stream/` and `payForPlay` belong to the retained earlier file-payment prototype. They are not the current URL-based web listening flow. Since PR #11, `payForPlay` pays the registered uploader 1 JUKE exactly like `listen()`, and a play reservation is accepted only for a song registered on the current deployment (otherwise 409, or 502 when the registry cannot be read). The prototype's `Play` records are not a web financial ledger.
 
-Exact ABI/types are defined by the [global source](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/contracts/contracts/CommunityJukebox.sol), [local source](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/contracts/contracts/LocalJukebox.sol), [API routes](https://github.com/bahadirdemirel/Cmpe492-Project/blob/678dfbf032c5c774652c93ee4ee2b45ff93a5225/backend/music/urls.py) and linked auth/admin routes. Upgrading web code cannot add methods to an immutable older contract. See [Deployment](Deployment-and-Operations).
+Exact ABI/types are defined by the [global source](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/contracts/contracts/CommunityJukebox.sol), [local source](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/contracts/contracts/LocalJukebox.sol), [API routes](https://github.com/bahadirdemirel/Cmpe492-Project/blob/180b0a4df36add7c86630008b1a6ee354a3e157b/backend/music/urls.py) and linked auth/admin routes. Upgrading web code cannot add methods to an immutable older contract. See [Deployment](Deployment-and-Operations).

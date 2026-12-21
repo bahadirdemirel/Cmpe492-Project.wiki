@@ -1,6 +1,6 @@
 # Activity Diagrams
 
-**Baseline:** main `678dfbf`. These decision flows complement the message-oriented [Sequence Diagrams](UML-Sequence-Diagram).
+**Baseline:** main `180b0a4`. These decision flows complement the message-oriented [Sequence Diagrams](UML-Sequence-Diagram).
 
 ## A01 — Global Selection and Settlement
 
@@ -27,13 +27,13 @@ flowchart TD
   More -->|No| End([Settlement complete])
 ```
 
-Previous-round songs are rejected before purchase. Golden Vote transfers its 0.001 JUKE uploader share and burns 9.999 JUKE at purchase; only its normal votes enter later normal settlement. Selection is not constrained by a ten-minute time budget. Ties follow candidate arrival, not playlist title or user identity. Audio timing and payment batches are independent: settlement can complete before the selected audio round ends.
+Previous-round songs are rejected before purchase. Golden Vote transfers its 1 JUKE uploader share and 9 JUKE platform share at purchase; only its normal votes enter later normal settlement. Selection is not constrained by a ten-minute time budget. Ties follow candidate arrival, not playlist title or user identity. Audio timing and payment batches are independent: settlement can complete before the selected audio round ends.
 
 ## A02 — Payment Confirmation and Recovery
 
 ```mermaid
 flowchart TD
-  Start([Member requests wallet action]) --> Validate[Check linked wallet, deployment and explicit parameters]
+  Start([Member requests wallet action]) --> Validate[Check linked wallet, deployment, current fee model for paid actions and explicit parameters]
   Validate --> Save[Persist action intent before submission]
   Save --> Hash{Saved transaction hash exists?}
   Hash -->|No| Wallet[Request wallet submission]
@@ -54,6 +54,6 @@ flowchart TD
   Done --> End([Show confirmed result])
 ```
 
-An approval is its own wallet action and is not the actual room/vote payment. A rejected or reverted payment does not produce a partial JUKE charge; a mined revert can still cost native gas. A timeout alone is not evidence of transaction failure. Creation recovery discovers a paid room by its persistent request ID rather than charging again.
+A paid action on a contract with an older fee model stops at validation, before any wallet request; free reads are not blocked. An approval is its own wallet action and is not the actual room/vote payment. A rejected or reverted payment does not produce a partial JUKE charge; a mined revert can still cost native gas. A timeout alone is not evidence of transaction failure. Creation recovery discovers a paid room by its persistent request ID rather than charging again.
 
 Requirements: 1.1.3.\*, 1.1.6.9–1.1.6.11, 1.2.2.\*, 1.2.4.\*.

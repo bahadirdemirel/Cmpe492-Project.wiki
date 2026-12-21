@@ -1,6 +1,6 @@
 # Security Boundaries and Known Limitations
 
-**Baseline:** main `678dfbf`. This is a description of implemented controls and open acceptance work, not an independent security audit.
+**Baseline:** main `180b0a4`. This is a description of implemented controls and open acceptance work, not an independent security audit.
 
 ## Implemented Boundaries
 
@@ -9,6 +9,7 @@
 - Private metadata mutations enforce ownership. Local APIs additionally enforce membership and reject staff participation.
 - Contract payment, deadline, budget, song eligibility and membership checks remain authoritative when UI controls are bypassed.
 - Local admission binds wallet, room, nonce, expiry, chain, contract and epoch. The configured signer must match the contract's signer; admission has no payment authority.
+- Before a paid action, the web client confirms that the deployed contract uses the current fee model (`supportsRevenueDistribution` and matching price constants) and refuses to send otherwise. The check is cached per deployment, and a temporary RPC error can be retried. Free listening and reads do not depend on it.
 - Persisted transaction intents verify their exact confirmed action before being cleared, preventing recovery from becoming a second payment.
 - Current-chain/current-epoch scoping separates reused song/room IDs. Admin names are withheld while local scope cannot be verified, and discovery retries after failure.
 - The backend applies request throttles to authentication, source lookup and local creation/join operations. Source handlers restrict supported URLs and bounded Drive responses.
@@ -17,7 +18,7 @@
 
 Public blockchain data and external song URLs remain readable independently of the app. Invite controls protect the application room directory and voting admission; they do not encrypt songs or make on-chain room data secret. A paid listen is an application playback/payout rule, not DRM. The project does not establish copyright/licence rights to a submitted recording; rights checks and a publishing policy remain operational scope to define. External-source availability is not guaranteed by the application.
 
-The inherited legacy `payForPlay` path and `Play` records belong to an earlier prototype. Current web individual listening uses `CommunityJukebox.listen` and direct uploader income. New documents and tests distinguish these paths rather than treating legacy records as a web financial ledger.
+The legacy `payForPlay` path and `Play` records belong to an earlier prototype. Current web individual listening uses `CommunityJukebox.listen`; since PR #11, `payForPlay` pays the registered uploader in the same way, and the backend reserves a play only for a song registered on the current deployment. New documents and tests distinguish these paths rather than treating legacy records as a web financial ledger.
 
 ## Development versus Production
 
@@ -29,7 +30,7 @@ The supplied keeper mines local development blocks and uses an unlocked Hardhat 
 
 | Item | Current boundary |
 | --- | --- |
-| Golden Vote through MetaMask | Contract/unit checks pass; a complete manual purchase on the newest deployment remains pending. |
+| Whole-JUKE payments and Golden Vote through MetaMask | Contract/unit checks pass; manual purchases on the newest deployment, following the repository's payment acceptance guide, remain pending. |
 | 24-hour service operation | Simulated outage/continuity tests pass; no real 24-hour production soak is claimed. |
 | Large history queries | Admin ledger and wallet activity have bounded windows; personal Vote History still reads matching history from deployment on refresh. Provider limits and large histories need performance validation. |
 | Audio continuity | External URLs may expire, reject ranges or disappear; the interface reports failures but cannot restore third-party media. |

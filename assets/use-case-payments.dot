@@ -7,12 +7,12 @@ digraph Payments {
   subgraph cluster_app {
     label="RadioJuke"; color="#64748b"; style=rounded;
     node [shape=ellipse, style=filled, fillcolor="#eff6ff", color="#2563eb"];
-    register [label="Register song\n0.01 JUKE burn"];
-    listen [label="Buy playback\n0.001 JUKE to uploader"];
-    votes [label="Buy normal / batch votes\n0.001 JUKE per vote"];
+    register [label="Register song\n10 JUKE to treasury"];
+    listen [label="Buy playback\n1 JUKE to uploader"];
+    votes [label="Buy normal / batch votes\n1 JUKE per vote"];
     delegated [label="Buy delegated votes\nOwner pays JUKE"];
-    golden [label="Buy Golden Vote\n10 JUKE split + burn"];
-    local [label="Create local room\n10 JUKE to treasury"];
+    golden [label="Buy Golden Vote (10 JUKE)\n1 uploader + 9 treasury"];
+    local [label="Create local room\n100 JUKE to treasury"];
     confirm [label="Confirm wallet transaction"];
     validate [label="Validate wallet / network\nand targeted action"];
   }

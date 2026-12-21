@@ -1,6 +1,6 @@
 # Milestones and Roadmap
 
-**Baseline:** main `678dfbf`, 20 December 2026. Status describes the code and available evidence, not a dated delivery commitment. Product priorities have changed from the early fixed-duration/global-only plan; [Requirements 2.0](Requirements) is authoritative for the current scope.
+**Baseline:** main `180b0a4`, 21 December 2026. Status describes the code and available evidence, not a dated delivery commitment. Product priorities have changed from the early fixed-duration/global-only plan; [Requirements 2.1](Requirements) is authoritative for the current scope.
 
 ## Delivered Implementation
 
@@ -10,14 +10,15 @@
 | Global voting and broadcast | Three-song rounds, normal and atomic batch votes, delegation, payouts/refunds and delayed-keeper continuity | Three-song rules introduced by [PR #5](https://github.com/bahadirdemirel/Cmpe492-Project/pull/5); simulated continuity tested |
 | Web presentation and staff monitoring | Shared visual shell, staff/member navigation, aggregate charts and JUKE ledger | Staff work in [PR #7](https://github.com/bahadirdemirel/Cmpe492-Project/pull/7), monitoring/player follow-up in [PR #9](https://github.com/bahadirdemirel/Cmpe492-Project/pull/9) |
 | Local jukebox and member tools | Fee-based invite rooms, configurable playlists/rules, membership controls, local settlement, favorites drafts, playlist ordering and wallet activity | Integrated by [PR #8](https://github.com/bahadirdemirel/Cmpe492-Project/pull/8); subsequent player/monitoring corrections in PR #9 |
-| Golden Vote and personal Vote History | Priority purchase, burn/uploader split, cooldown, own/delegated/local history with corrected batch counting | [PR #10](https://github.com/bahadirdemirel/Cmpe492-Project/pull/10); 213 tests and merged-main CI passed; manual Golden purchase pending |
-| Wiki design and verification baseline | Requirements, UML, architecture/ERD, acceptance scenarios, traceability, API reference and test/operations records | Documents describe main `678dfbf`; links and diagram syntax checked during wiki publication |
+| Golden Vote and personal Vote History | Priority purchase, uploader share, cooldown, own/delegated/local history with corrected batch counting | [PR #10](https://github.com/bahadirdemirel/Cmpe492-Project/pull/10); 213 tests and merged-main CI passed; manual Golden purchase pending |
+| Whole-JUKE revenue distribution | Whole-JUKE fees (registration 10, listen 1, vote 1, room 100), treasury income instead of burns, Golden Vote 1 + 9 split, Platform Income in the admin panel, payment-only fee-model check | [PR #11](https://github.com/bahadirdemirel/Cmpe492-Project/pull/11); 224 tests and merged-main CI passed; manual MetaMask payment acceptance pending |
+| Wiki design and verification baseline | Requirements, UML, architecture/ERD, acceptance scenarios, traceability, API reference and test/operations records | Documents describe main `180b0a4`, updated to the whole-JUKE model on 21 December 2026 |
 
 ## Next Work in Priority Order
 
 | Priority | Work | Completion evidence needed |
 | --- | --- | --- |
-| 1 | Run SC-01–SC-10 against one fresh, named demo deployment, including a real MetaMask Golden Vote | Scenario results, correct wallet/epoch/round, receipts and observed audio/history outcomes |
+| 1 | Run SC-01–SC-10 and the repository payment guide against one fresh, named demo deployment, including a real MetaMask Golden Vote | Scenario results, correct wallet/epoch/round, receipts and observed audio/history outcomes |
 | 2 | Exercise failures and recovery: rejected wallet prompt, pending receipt, directory retry, unavailable local RPC and later history backfill | No duplicate charge or history entries; original receipts and refunds remain discoverable |
 | 3 | Measure real history volume, external-source behavior and a browser/MetaMask matrix | Recorded latency/provider limits, playback outcomes and actionable remaining issues |
 | 4 | Decide production network, token acquisition, hosting/database, admission-key custody, funded keeper and operational owners | Reviewed environment/configuration and deployment/restore runbook; no production defaults inferred from the demo |
@@ -28,7 +29,7 @@ The supplied keeper and public Hardhat accounts are for a loopback test chain. P
 
 ## Decisions Still Needed
 
-- Complete team roster, delivery ownership and operational responsibilities.
+- Advisor name, delivery ownership and operational responsibilities (team: Mete Damar and Bahadır Demirel).
 - Production network and legitimate JUKE acquisition/distribution model; the test faucet is not that model.
 - Hosting, durable storage, recovery, RPC/provider limits, admission signing and keeper funding.
 - Numerical performance/concurrency targets and the accepted accessibility/browser scope.

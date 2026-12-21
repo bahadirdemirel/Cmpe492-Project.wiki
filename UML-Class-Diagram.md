@@ -1,6 +1,6 @@
 # UML Class Diagrams
 
-**Baseline:** main `678dfbf`. These are implementation-oriented, selective diagrams; they show important fields and operations, not every framework field. Persistent backend objects and on-chain structs are deliberately shown separately.
+**Baseline:** main `180b0a4`. These are implementation-oriented, selective diagrams; they show important fields and operations, not every framework field. Persistent backend objects and on-chain structs are deliberately shown separately.
 
 ## 1. Backend Domain and Persistence
 
@@ -21,6 +21,7 @@ classDiagram
   }
   class Song {
     title
+    artist
     remote_url
     source_url
     uploader_address
@@ -85,15 +86,16 @@ classDiagram
     approve(spender, amount)
   }
   class JukeCoin {
+    treasury
     claimTokens()
     nextClaimAt(wallet)
-    payForPlay(song, id)
   }
   class CommunityJukebox {
     epoch
     registerSong(url, title, artist, duration)
     registerSunoSong(source, url, title, artist, duration)
     listen(song, listenId)
+    payForPlay(song, playId)
     vote(round, song, quantity)
     voteBatch(round, songs, quantities)
     voteFor(owner, round, song, quantity)
@@ -102,7 +104,7 @@ classDiagram
     goldenVote(round, song)
     finalizeRound(round)
     advance()
-    processPayouts(round, maxItems)
+    processPayouts(round, maxTransfers)
   }
   class SongInfo {
     uploader
@@ -144,7 +146,7 @@ classDiagram
     allowMember(room, wallet)
     leaveRoom(room)
     vote(room, session, round, song, quantity)
-    processPayouts(room, session, round, maxItems)
+    processPayouts(room, session, round, maximum)
   }
   class Room {
     owner
@@ -180,4 +182,4 @@ classDiagram
   Session "1" *-- "1" Rules
 ```
 
-Composition here describes contract storage ownership; structs/mappings are not SQL tables. `LocalJukebox` is a separate contract consuming the registry/token interface; it does not inherit `CommunityJukebox`. Golden Vote pays its uploader share immediately, whereas normal vote income/refunds are settled later. See [Architecture](Architecture), [API and Contract Reference](API-and-Contract-Reference).
+Composition here describes contract storage ownership; structs/mappings are not SQL tables. `LocalJukebox` is a separate contract consuming the registry/token interface; it does not inherit `CommunityJukebox`. `JukeCoin.treasury` is the platform wallet set at deployment; registration fees and Golden Vote platform shares go there, and `LocalJukebox` sends room fees to its own configured treasury (the same wallet in the demo). Golden Vote pays its uploader and platform shares immediately, whereas normal vote income/refunds are settled later. No operation burns JUKE. See [Architecture](Architecture), [API and Contract Reference](API-and-Contract-Reference).
