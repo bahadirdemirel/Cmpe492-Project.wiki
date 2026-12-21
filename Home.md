@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/bahadirdemirel/Cmpe492-Project/assets/home-banner.png" alt="RadioJuke banner: the community picks every round, with Golden Vote, JUKE voting, delegated voting, local rooms and uploader payments" width="720">
+</p>
+
 # RadioJuke Project Wiki
 
 RadioJuke is a shared music platform where members register public audio links, pay uploaders for individual listening, and use ERC-20 JUKE votes to influence synchronized broadcasts. The current delivery focus is the web application. A mobile prototype remains in the repository; the current web features have not been ported or accepted on mobile.
